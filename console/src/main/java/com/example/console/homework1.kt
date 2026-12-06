@@ -1,11 +1,16 @@
 package com.example.console
-import kotlin.collections.get
 import kotlin.random.*
-//Hello! This is for the homework redo, and I am attempting the bonus for asking if the user would like to play again, custom range
+//Hello! This is for the homework redo, and I am attempting the all of the bonus if still applicable:
+//1- Play Again prompt
+//2- Custom Range (<-- oh my god did this make testing easier)
+//3- Loss condition automatic detection
     fun gameLoop(min: Int, max: Int) {
         var rankedNumbers: Array<Int?> = arrayOfNulls(10)
         for (count in 1..10) {
+            println("***********")
             println("Round $count - Turns Remaining: ${11 - count}")
+            println("Range: $min - $max")
+            println("***********")
             //Prints Ranked numbers
             for (num in 0..9) {
                 if (rankedNumbers[num] != null) {
@@ -18,7 +23,7 @@ import kotlin.random.*
             var randomNum: Int = (generateRandom(min, max))
             //Checks randomNum for duplicates
             var isDuplicate = true
-            while (isDuplicate == true) {
+            while (isDuplicate) {
                 var flaggedValue = false
                 for (num in 0..9) {
                     if (randomNum == rankedNumbers[num]) {
@@ -28,43 +33,41 @@ import kotlin.random.*
                         randomNum = (generateRandom(min, max))
                     }
                 }
-                if (flaggedValue != true){
+                if (!flaggedValue){
                     isDuplicate = false
                 }
             }
 
             println("Your random number is: $randomNum")
+            //Checks if a valid move exists
+            if (!isValidMove(rankedNumbers, randomNum)){
+                println("Oh no! There are no valid moves remaining!")
+                println("Game Over! Better luck next time :( ")
+                return
+            }
+
             //Prompts User for Ranking
             println("What rank would you like to assign $randomNum?")
-            var rankString: String = readln()
-            var rankInt: Int = rankString.toInt()
+            var rankInt: Int? = readln().toIntOrNull()
             var validRanking: Boolean = false
             while (validRanking == false) {
                 //Test for Evil Users
-                if (rankInt <= 0) {
+                if (rankInt == null||rankInt <= 0 ) {
                     println("Rank must be a positive integer!")
-                    rankString = readln()
-                    rankInt = rankString.toInt()
+                    rankInt = readln().toIntOrNull()
                 } else if (rankInt > 10) {
                     println("Rank suggested is too high!")
-                    rankString = readln()
-                    rankInt = rankString.toInt()
+                    rankInt = readln().toIntOrNull()
                 } else if ((rankedNumbers[rankInt-1]) != null) {
                     println("Oh no! That spot is already full with ${rankedNumbers[rankInt-1]}")
                     println("Select a different ranking: ")
-                        rankString = readln()
-                        rankInt = rankString.toInt()
-                }
-//                else if ("NO VALID SPACES"){
-//                    println("There are no valid spaces for this number!")
-//                    return
-//                }
-                else {
+                    rankInt = readln().toIntOrNull()
+                } else {
                 validRanking = true
                 }
             }
             //Assign Random number to valid ranking
-            rankedNumbers[rankInt-1] = randomNum
+            rankedNumbers[rankInt!!-1] = randomNum
 
             //Check Array
                 if (!isArraySorted(rankedNumbers)){
@@ -75,7 +78,6 @@ import kotlin.random.*
         }
         winMessage(rankedNumbers)
     }
-
     fun printRulesSet() {
         println("Ranking Random Numbers Game!")
         println("Rules: 10 random numbers within the range you specify will be generated.")
@@ -91,10 +93,9 @@ import kotlin.random.*
         println()
     }
     fun generateRandom(min: Int, max: Int): Int {
-        val randomNum: Int = Random.nextInt(min, max)
+        val randomNum: Int = Random.nextInt(min, max+1)
         return randomNum
     }
-
     fun main() {
         var activeGame = "y"
         var min = 0
@@ -122,10 +123,10 @@ import kotlin.random.*
     fun checkValue(min: Int, max: Int): Boolean{
        if (min > max) {
             println("Invalid range.")
-            println("The minimum must be less than or equal to the maximum.")
+            println("The minimum must be less than the maximum.")
             return false
        }
-        if (max - min < 10) {
+        if (max - min + 1 < 10) {
             println("Invalid range.")
             println("There must be 10 valid numbers!")
             return false
@@ -142,7 +143,6 @@ import kotlin.random.*
         println()
         return readln().toIntOrNull() ?: 999
     }
-
     fun isArraySorted(rankedNumbers: Array<Int?>): Boolean {
         var lastValidNum: Int? = null
 
@@ -157,12 +157,25 @@ import kotlin.random.*
         }
         return true
     }
-
-fun winMessage(rankedNumbers: Array<Int?>) {
-    println("CONGRATULATION! YOU SUCCESSFULLY ORGANIZED THE NUMBERS!")
-    println("Your final arrangement was...")
-    for (i in 0..9) {
-        println("${i+1}.) ${rankedNumbers[i]}")
+    fun isValidMove(rankedNumbers: Array<Int?>, newNumber: Int):Boolean {
+        for (i in 0..9){
+            if (rankedNumbers[i] == null){
+                rankedNumbers[i] = newNumber
+                val isMoveValid = isArraySorted(rankedNumbers)
+                rankedNumbers[i] = null
+                if (isMoveValid) {return true}
+            }
+        }
+        return false
     }
-    println("You won immense bragging rights today...")
-}
+    fun winMessage(rankedNumbers: Array<Int?>) {
+        println("**********")
+        println("CONGRATULATION! YOU SUCCESSFULLY ORGANIZED THE NUMBERS!")
+        println("Your final arrangement was...")
+        println("**********")
+        for (i in 0..9) {
+            println("${i+1}.) ${rankedNumbers[i]}")
+        }
+        println("You won immense bragging rights today...")
+        println("**********")
+    }
