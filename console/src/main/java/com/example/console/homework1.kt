@@ -2,8 +2,7 @@ package com.example.console
 import kotlin.collections.get
 import kotlin.random.*
 
-    fun gameLoop() {
-
+    fun gameLoop(min: Int, max: Int) {
         var rankedNumbers = arrayOf(-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,)
         for (count in 1..10) {
             println("Round $count - Turns Remaining: ${11 - count}")
@@ -16,18 +15,17 @@ import kotlin.random.*
                 }
             }
             //Shows User new Number
-            var randomNum: Int = (generateRandom())
+            var randomNum: Int = (generateRandom(min, max))
             //Checks randomNum for duplicates
             var isDuplicate = true
             while (isDuplicate == true) {
                 var flaggedValue = false
                 for (num in 0..9) {
-                    println("Checking Rank $num")
                     if (randomNum == rankedNumbers[num]) {
                         //generating new number...
                         // println("Found duplicate at Rank: $num")
                         flaggedValue = true
-                        randomNum = (generateRandom())
+                        randomNum = (generateRandom(min, max))
                     }
                 }
                 if (flaggedValue != true){
@@ -103,32 +101,39 @@ import kotlin.random.*
 
     fun rulesSet() {
         println("Ranking Random Numbers Game!")
-        println(
-            "Rules: 10 random numbers within the range you specify will be generated. " +
-                    "Your goal is to place the randomly generated numbers in ascending " +
-                    "rank order with rank 1 being the lowest and rank 10 being the highest number."
-        )
+        println("Rules: 10 random numbers within the range you specify will be generated.")
+        println("Your goal is to place the randomly generated numbers in ascending")
+        println("rank order with rank 1 being the lowest and rank 10 being the highest number.")
         println("You must rank each number as it is generated and numbers cannot change rank after being placed.")
         println("Numbers can only be placed in an unranked spot and between numbers above/below its value in ascending rank order.")
-        println(
-            "The game is over when either a) 10 randomly generated numbers have been correctly placed or" +
-                    " b) there are no more valid ranks to place the last randomly generated number"
-        )
+        println()
+        println("The game is over when either:")
+        println("a) 10 randomly generated numbers have been correctly placed or")
+        println("b) there are no more valid ranks to place the last randomly generated number")
         println("Good Luck!")
         println()
     }
 
-    fun generateRandom(): Int {
-        var randomNum: Int = Random.nextInt(0, 999)
+    fun generateRandom(min: Int, max: Int): Int {
+        val randomNum: Int = Random.nextInt(min, max)
         return randomNum
     }
 
 
     fun main() {
         var activeGame = "y"
+        var min = 0
+        var max = 1
         rulesSet()
         while (activeGame == "y") {
-            gameLoop()
+            var validRange = false
+            while (validRange == false){
+                min = getMin()
+                max = getMax()
+                validRange = checkValue(min, max)
+            }
+            println("Range: $min - $max")
+            gameLoop(min,max)
             println()
             println("Play Again? (y/n)")
             activeGame = readln().lowercase()
@@ -139,4 +144,24 @@ import kotlin.random.*
         }
         println("Thank you for playing my game! :)")
     }
+
+fun checkValue(min: Int, max: Int): Boolean{
+   if (min > max) {
+        println("Invalid range.")
+        println("The minimum must be less than or equal to the maximum.")
+        return false
+    }
+    return true
+}
+
+fun getMin(): Int{
+    println("What would you like the minimum value to be? The default is 0")
+    println()
+    return readln().toIntOrNull() ?: 0
+}
+fun getMax(): Int{
+    println("What would you like the maximum value to be? The default is 999")
+    println()
+    return readln().toIntOrNull() ?: 999
+}
 
