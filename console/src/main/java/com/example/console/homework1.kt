@@ -1,5 +1,4 @@
 package com.example.console
-import kotlin.random.*
 //Hello! This is for the homework redo, and I am attempting the all of the bonus if still applicable:
 //1- Play Again prompt
 //2- Custom Range (<-- oh my god did this make testing easier)
@@ -93,7 +92,7 @@ import kotlin.random.*
         println()
     }
     fun generateRandom(min: Int, max: Int): Int {
-        val randomNum: Int = Random.nextInt(min, max+1)
+        val randomNum:Int =(min..max).random()
         return randomNum
     }
     fun main() {
