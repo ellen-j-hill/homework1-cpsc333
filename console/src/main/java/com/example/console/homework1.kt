@@ -4,7 +4,6 @@ import kotlin.random.*
 
     fun gameLoop() {
 
-
         var rankedNumbers = arrayOf(-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,)
         for (count in 1..10) {
             println("Round $count - Turns Remaining: ${11 - count}")
@@ -19,15 +18,23 @@ import kotlin.random.*
             //Shows User new Number
             var randomNum: Int = (generateRandom())
             //Checks randomNum for duplicates
-            for (num in 1..10) {
-                if (randomNum == rankedNumbers[num]) {
-                    //AUTHORS NOTE:
-                    //There should be some check for making sure there are no duplicate numbers generated. I could not figure that out.
-                    //This loop statement scans the array for a duplicate, and would effectively spot it, but I wasn't sure how to prompt it to
-                    //Redefine randomNum after it. I understand I didn't implement it, but let the record show I understood the logic behind it!
-                    //I also considered using a Mutable Set, but that idea got complicated really quickly... -Ellen
+            var isDuplicate = true
+            while (isDuplicate == true) {
+                var flaggedValue = false
+                for (num in 0..9) {
+                    println("Checking Rank $num")
+                    if (randomNum == rankedNumbers[num]) {
+                        //generating new number...
+                        // println("Found duplicate at Rank: $num")
+                        flaggedValue = true
+                        randomNum = (generateRandom())
+                    }
+                }
+                if (flaggedValue != true){
+                    isDuplicate = false
                 }
             }
+
             println("Your random number is: $randomNum")
             //Prompts User for Ranking
             println("What rank would you like to assign $randomNum?")
