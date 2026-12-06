@@ -7,11 +7,11 @@ import kotlin.random.*
         for (count in 1..10) {
             println("Round $count - Turns Remaining: ${11 - count}")
             //Prints Ranked numbers
-            for (num in 1..10) {
+            for (num in 0..9) {
                 if (rankedNumbers[num] != null) {
-                    println("$num.) ${rankedNumbers[num]}")
+                    println("${num+1}.) ${rankedNumbers[num]}")
                 } else {
-                    println("$num.) ")
+                    println("${num+1}.) ")
                 }
             }
             //Shows User new Number
@@ -49,6 +49,11 @@ import kotlin.random.*
                     println("Rank suggested is too high!")
                     rankString = readln()
                     rankInt = rankString.toInt()
+                } else if ((rankedNumbers[rankInt-1]) != null) {
+                    println("Oh no! That spot is already full with ${rankedNumbers[rankInt-1]}")
+                    println("Select a different ranking: ")
+                        rankString = readln()
+                        rankInt = rankString.toInt()
                 }
 //                else if ("NO VALID SPACES"){
 //                    println("There are no valid spaces for this number!")
@@ -58,44 +63,15 @@ import kotlin.random.*
                 validRanking = true
                 }
             }
+            //Assign Random number to valid ranking
+            rankedNumbers[rankInt-1] = randomNum
 
             //Check Array
-            var aCounter: Int = 0
-            while (aCounter < 10) {
-                if (rankedNumbers[aCounter] < rankedNumbers[aCounter + 1] || rankedNumbers[aCounter] == -1 || rankedNumbers[aCounter + 1] == -1) {
-                    //Look at my lovely debugging code!
-                    //println(aCounter)
-                    //println("Criteria Met")
-                    aCounter++
-                } else {
-                    println("Oh no! Your numbers aren't in the right order :(")
-                    println("Better luck next time!")
+                if (!isArraySorted(rankedNumbers)){
+                    println("Oh no! Your numbers aren't in the right order:(")
+                    println("Game Over! Better luck next time!")
                     return
                 }
-            }
-
-            //Assigns given rank to array Index
-            if (rankedNumbers[rankInt] != -1) {
-                println("Oh no! That spot is filled with a different number!")
-                println("Select a different ranking: ")
-            } else {
-                rankedNumbers[rankInt] = randomNum
-            }
-
-            //Check Array (again)
-            var bCounter: Int = 0
-            while (bCounter < 10) {
-                if (rankedNumbers[bCounter] < rankedNumbers[bCounter + 1] || rankedNumbers[bCounter] == -1 || rankedNumbers[bCounter + 1] == -1) {
-                    //Look at my beautiful debugging code!
-                    //println(bCounter)
-                    //println("Criteria Met")
-                    bCounter++
-                } else {
-                    println("Oh no! Your numbers aren't in the right order :(")
-                    println("Better luck next time!")
-                    return
-                }
-            }
         }
     }
 
@@ -114,7 +90,7 @@ import kotlin.random.*
         println()
     }
     fun generateRandom(min: Int, max: Int): Int {
-        val randomNum: Int = Random.nextInt(min, max+1)
+        val randomNum: Int = Random.nextInt(min, max)
         return randomNum
     }
 
@@ -166,3 +142,17 @@ import kotlin.random.*
         return readln().toIntOrNull() ?: 999
     }
 
+    fun isArraySorted(rankedNumbers: Array<Int?>): Boolean {
+        var lastValidNum: Int? = null
+
+        for(i in 0..9){
+            val current = rankedNumbers[i]
+            if(current !=null){
+                if(lastValidNum != null && current < lastValidNum){
+                    return false
+                }
+                lastValidNum = current
+            }
+        }
+        return true
+    }
