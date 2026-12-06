@@ -1,14 +1,14 @@
 package com.example.console
 import kotlin.collections.get
 import kotlin.random.*
-
+//Hello! This is for the homework redo, and I am attempting the bonus for asking if the user would like to play again, custom range
     fun gameLoop(min: Int, max: Int) {
-        var rankedNumbers = arrayOf(-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,)
+        var rankedNumbers: Array<Int?> = arrayOfNulls(10)
         for (count in 1..10) {
             println("Round $count - Turns Remaining: ${11 - count}")
             //Prints Ranked numbers
             for (num in 1..10) {
-                if (rankedNumbers[num] != -1) {
+                if (rankedNumbers[num] != null) {
                     println("$num.) ${rankedNumbers[num]}")
                 } else {
                     println("$num.) ")
@@ -99,7 +99,7 @@ import kotlin.random.*
         }
     }
 
-    fun rulesSet() {
+    fun printRulesSet() {
         println("Ranking Random Numbers Game!")
         println("Rules: 10 random numbers within the range you specify will be generated.")
         println("Your goal is to place the randomly generated numbers in ascending")
@@ -113,18 +113,16 @@ import kotlin.random.*
         println("Good Luck!")
         println()
     }
-
     fun generateRandom(min: Int, max: Int): Int {
         val randomNum: Int = Random.nextInt(min, max+1)
         return randomNum
     }
 
-
     fun main() {
         var activeGame = "y"
         var min = 0
         var max = 1
-        rulesSet()
+        printRulesSet()
         while (activeGame == "y") {
             var validRange = false
             while (validRange == false){
@@ -144,7 +142,6 @@ import kotlin.random.*
         }
         println("Thank you for playing my game! :)")
     }
-
     fun checkValue(min: Int, max: Int): Boolean{
        if (min > max) {
             println("Invalid range.")
@@ -158,7 +155,6 @@ import kotlin.random.*
         }
         return true
     }
-
     fun getMin(): Int{
         println("What would you like the (inclusive) minimum value to be? The default is 0")
         println()
