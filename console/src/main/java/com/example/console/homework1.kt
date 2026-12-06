@@ -115,7 +115,7 @@ import kotlin.random.*
     }
 
     fun generateRandom(min: Int, max: Int): Int {
-        val randomNum: Int = Random.nextInt(min, max)
+        val randomNum: Int = Random.nextInt(min, max+1)
         return randomNum
     }
 
@@ -145,23 +145,28 @@ import kotlin.random.*
         println("Thank you for playing my game! :)")
     }
 
-fun checkValue(min: Int, max: Int): Boolean{
-   if (min > max) {
-        println("Invalid range.")
-        println("The minimum must be less than or equal to the maximum.")
-        return false
+    fun checkValue(min: Int, max: Int): Boolean{
+       if (min > max) {
+            println("Invalid range.")
+            println("The minimum must be less than or equal to the maximum.")
+            return false
+       }
+        if (max - min < 10) {
+            println("Invalid range.")
+            println("There must be 10 valid numbers!")
+            return false
+        }
+        return true
     }
-    return true
-}
 
-fun getMin(): Int{
-    println("What would you like the minimum value to be? The default is 0")
-    println()
-    return readln().toIntOrNull() ?: 0
-}
-fun getMax(): Int{
-    println("What would you like the maximum value to be? The default is 999")
-    println()
-    return readln().toIntOrNull() ?: 999
-}
+    fun getMin(): Int{
+        println("What would you like the (inclusive) minimum value to be? The default is 0")
+        println()
+        return readln().toIntOrNull() ?: 0
+    }
+    fun getMax(): Int{
+        println("What would you like the (inclusive) maximum value to be? The default is 999")
+        println()
+        return readln().toIntOrNull() ?: 999
+    }
 
