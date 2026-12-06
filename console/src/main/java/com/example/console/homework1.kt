@@ -73,6 +73,7 @@ import kotlin.random.*
                     return
                 }
         }
+        winMessage(rankedNumbers)
     }
 
     fun printRulesSet() {
@@ -156,3 +157,12 @@ import kotlin.random.*
         }
         return true
     }
+
+fun winMessage(rankedNumbers: Array<Int?>) {
+    println("CONGRATULATION! YOU SUCCESSFULLY ORGANIZED THE NUMBERS!")
+    println("Your final arrangement was...")
+    for (i in 0..9) {
+        println("${i+1}.) ${rankedNumbers[i]}")
+    }
+    println("You won immense bragging rights today...")
+}
